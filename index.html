@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年 共通・PT・OT 一問一答クイズ</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #166534;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+    --wrong-text: #991b1b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 1.35rem;
+    margin: 0 0 6px;
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--card);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button:hover { background: #e2e8f0; }
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  button.primary:hover { background: var(--primary-dark); }
+  button.active-mode {
+    background: #dbeafe;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    font-weight: bold;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .badge.multi {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .badge.img-note {
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .option:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+  .option.selected {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .option.correct {
+    border-color: var(--correct-border);
+    background: var(--correct-bg);
+    color: var(--correct-text);
+  }
+  .option.wrong {
+    border-color: var(--wrong-border);
+    background: var(--wrong-bg);
+    color: var(--wrong-text);
+  }
+  .opt-num {
+    font-weight: bold;
+    min-width: 22px;
+  }
+  .submit-row {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+  }
+  .result-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .result-box.show { display: block; }
+  .result-box.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+  }
+  .result-box.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+  }
+  .result-title {
+    font-weight: bold;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .note {
+    font-size: 0.85rem;
+    color: #5b21b6;
+    background: #f5f3ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd6fe;
+  }
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 0.85rem;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  table.mini-table th { background: #f1f5f9; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>2026年 共通・PT・OT 一問一答</h1>
+  </header>
+
+  <div class="stats-bar">
+    <span id="progressText">問題 1 / 36</span>
+    <span id="scoreText">正解: 0 / 回答済: 0</span>
+    <span id="wrongCountText">間違い: 0</span>
+  </div>
+
+  <div class="controls">
+    <button id="btnAll" class="active-mode" onclick="setMode('all')">全問</button>
+    <button id="btnWrong" onclick="setMode('wrong')">間違えた問題だけ</button>
+    <button onclick="shuffleQuestions()">シャッフル</button>
+    <button onclick="resetProgress()">履歴リセット</button>
+  </div>
+
+  <div class="card" id="quizCard">
+    <div class="q-meta">
+      <span id="qSource"></span>
+      <span id="qBadges"></span>
+    </div>
+    <div id="qNote" class="note" style="display:none;"></div>
+    <div id="qText" class="q-text"></div>
+    <div id="qExtra"></div>
+    <div id="optionsContainer" class="options"></div>
+    <div class="submit-row" id="submitRow" style="display:none;">
+      <button class="primary" onclick="checkMulti()">回答する</button>
+    </div>
+    <div id="resultBox" class="result-box">
+      <div id="resultTitle" class="result-title"></div>
+      <div id="resultAnswer" style="font-weight:bold; margin-bottom:6px;"></div>
+      <div id="resultExp"></div>
+    </div>
+    <div class="nav-row">
+      <button onclick="prevQ()">← 前へ</button>
+      <button class="primary" onclick="nextQ()">次へ →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: "q1",
+    source: "2026年 共通 午後 第81問",
+    text: "HDS-Rの質問に含まれるのはどれか。2つ選べ。",
+    options: [
+      "「何か文章を書いてください」",
+      "「私の手の形を真似してください」",
+      "「この図版を見て何が見えるか答えてください」",
+      "「私がこれから言う数字を逆から言ってください」",
+      "「知っている野菜の名前をできるだけ多く言ってください」"
+    ],
+    answer: [4, 5],
+    exp: "改訂長谷川式簡易知能評価スケール（HDS-R）は全9項目、30点満点で、年齢・見当識、記銘・遅延再生、計算、数字の逆唱、物品記憶、野菜名の想起などを評価する。数字逆唱は注意・ワーキングメモリ、野菜名想起は語想起能力などを反映する。文章を書く課題はMMSEに含まれる。"
+  },
+  {
+    id: "q2",
+    source: "2026年 共通 午後 第83問",
+    text: "角膜反射に関わるのはどれか。2つ選べ。",
+    options: [
+      "視神経",
+      "外転神経",
+      "顔面神経",
+      "三叉神経",
+      "動眼神経"
+    ],
+    answer: [3, 4],
+    exp: "角膜反射は角膜刺激による閉眼反応である。求心路は三叉神経第1枝（眼神経）、遠心路は顔面神経で、眼輪筋を収縮させる。対光反射は視神経が求心路、動眼神経が遠心路で縮瞳を生じるため、刺激と反応、入出力の神経の組み合わせを分けて覚える。"
+  },
+  {
+    id: "q3",
+    source: "2026年 共通 午後 第90問",
+    text: "筋萎縮性側索硬化症で診断に最も有用な検査はどれか。",
+    options: [
+      "SPECT",
+      "頭部CT",
+      "針筋電図",
+      "頸部超音波",
+      "体性感覚誘発電位"
+    ],
+    answer: [3],
+    exp: "ALSの診断では上位・下位運動ニューロン徴候を確認する。針筋電図は臨床的に筋力低下が明らかでない筋でも活動性脱神経所見や慢性神経原性変化を検出できる。感覚優位の障害は典型的でなく、MRIなどの画像検査は脊髄圧迫等の類似疾患を除外するために役立つ。"
+  },
+  {
+    id: "q4",
+    source: "2026年 共通 午後 第91問",
+    text: "痙直型よりアテトーゼ型の脳性麻痺で特徴的なのはどれか。",
+    options: [
+      "視覚障害",
+      "知的障害",
+      "てんかん",
+      "歩行障害",
+      "不随意運動"
+    ],
+    answer: [5],
+    exp: "アテトーゼ型はジスキネジア型脳性麻痺に含まれ、緩徐でねじれるような不随意運動や筋緊張の変動を特徴とする。痙直型では伸張速度依存性の筋緊張亢進と運動障害が主体となる。視覚障害、知的障害、てんかん、歩行障害は病型を問わず合併し得るため、鑑別に最も特徴的なのは不随意運動である。"
+  },
+  {
+    id: "q5",
+    source: "2026年 共通 午後 第97問",
+    text: "水俣病の原因物質はどれか。",
+    options: [
+      "カドミウム",
+      "鉛",
+      "マンガン",
+      "有機水銀",
+      "有機リン"
+    ],
+    answer: [4],
+    exp: "水俣病はメチル水銀など有機水銀によって起こった公害性中毒性神経疾患である。四肢末端の感覚障害、運動失調、求心性視野狭窄、聴力障害、構音障害などが特徴となる。カドミウムはイタイイタイ病、有機リンはコリンエステラーゼ阻害による中毒、マンガン過剰はパーキンソニズムなどの原因となり得る。"
+  },
+  {
+    id: "q6",
+    source: "2026年 OT 午後 第39問",
+    text: "ナイアシン（ニコチン酸）の欠乏が原因となるのはどれか。",
+    options: [
+      "ペラグラ",
+      "橋本脳症",
+      "Cushing症候群",
+      "Creutzfeldt-Jakob病",
+      "抗N-methyl-D-aspartate〈NMDA〉受容体抗体脳炎"
+    ],
+    answer: [1],
+    exp: "ナイアシン（ビタミンB3）欠乏によりペラグラを生じる。代表的な3徴は皮膚炎（dermatitis）、下痢（diarrhea）、認知・精神症状（dementia）である。低栄養などを背景に起こり得る。抗NMDA受容体抗体脳炎は自己免疫性、Creutzfeldt-Jakob病はプリオン病であり、病因が異なる。"
+  },
+  {
+    id: "q7",
+    source: "2026年 OT 午後 第44問",
+    text: "せん妄と認知症を見分ける最も有効な所見はどれか。",
+    options: [
+      "幻覚",
+      "不安",
+      "易怒性",
+      "意識障害",
+      "見当識障害"
+    ],
+    answer: [4],
+    exp: "せん妄では注意・意識の障害が急性に出現し、時間帯によって変動する。一般的な認知症は意識水準が比較的保たれたまま慢性的に認知機能が低下する。幻覚、不安、易怒性、見当識障害は両者でみられ得るため区別しにくい。認知症にせん妄が重なることもあるので、急な変化では原因を評価する。"
+  },
+  {
+    id: "q8",
+    source: "2026年 共通 午後 第51問",
+    text: "Brown-Séquard症候群で、損傷レベル以下の対側に最も出現しやすい症状はどれか。",
+    options: [
+      "筋強剛",
+      "運動麻痺",
+      "温痛覚障害",
+      "深部覚障害",
+      "手袋靴下型感覚障害"
+    ],
+    answer: [3],
+    exp: "Brown-Séquard症候群は脊髄半側障害による症候群である。皮質脊髄路と後索は脊髄では同側を走るため損傷側の運動麻痺・深部覚障害を生じる。温痛覚は脊髄内で交叉するので、損傷高位よりやや下方から対側の温痛覚障害を認める。交叉する部位の違いが局在診断の鍵である。"
+  },
+  {
+    id: "q9",
+    source: "2026年 共通 午後 第53問",
+    text: "橈骨神経で正しいのはどれか。2つ選べ。",
+    options: [
+      "円回内筋を支配する。",
+      "腕橈骨筋を支配する。",
+      "前骨間神経を分枝する。",
+      "手掌の皮膚感覚を支配する。",
+      "腕神経叢の後神経束から分枝する。"
+    ],
+    answer: [2, 5],
+    exp: "橈骨神経は腕神経叢の後神経束から分岐し、上腕三頭筋、腕橈骨筋、手関節・手指伸筋群などを支配する。感覚領域は主に手背橈側である。円回内筋と前骨間神経は正中神経に関連し、手掌の感覚は主に正中・尺骨神経支配である。橈骨神経麻痺では障害高位により下垂手などを生じる。"
+  },
+  {
+    id: "q10",
+    source: "2026年 共通 午後 第54問",
+    text: "橋から出る脳神経はどれか。",
+    options: [
+      "滑車神経",
+      "三叉神経",
+      "舌咽神経",
+      "動眼神経",
+      "迷走神経"
+    ],
+    answer: [2],
+    exp: "三叉神経（V）は橋外側から出て顔面感覚と咀嚼筋運動を担う。動眼神経・滑車神経は中脳、舌咽神経・迷走神経は延髄から出る。橋には外転・顔面神経核などもあり、橋延髄境界から出る脳神経を含め、脳神経症状は脳幹病巣の高位を推定する手掛かりとなる。"
+  },
+  {
+    id: "q11",
+    source: "2026年 共通 午後 第56問",
+    text: "後大脳動脈から分枝する血管に栄養されているのはどれか。",
+    options: [
+      "視床",
+      "被殻",
+      "淡蒼球",
+      "尾状核",
+      "扁桃体"
+    ],
+    answer: [1],
+    exp: "後大脳動脈の穿通枝は視床の主要な血液供給源の一つであり、視床梗塞では対側の感覚障害、視床痛、意識・認知障害などを生じ得る。被殻・尾状核などは主に中大脳動脈・前大脳動脈系の穿通枝が灌流する。後大脳動脈は後頭葉も灌流し、同名半盲を起こし得る。"
+  },
+  {
+    id: "q12",
+    source: "2026年 OT 午後 第2問",
+    text: "65歳の男性。右利き。右頭頂葉の脳梗塞による片麻痺。MMSE 19/30点。Brunnstrom法ステージは上肢・手指、下肢ともにⅢ。回復期リハビリテーション病棟で作業療法が開始された。検査結果（通常検査成績）を別に示す。この患者が作業療法を開始したときに観察されるのはどれか。",
+    extraHtml: `<table class="mini-table">
+      <tr><th>通常検査成績</th><th>得点／最高点</th></tr>
+      <tr><td>1 線分抹消試験</td><td>14 / 36</td></tr>
+      <tr><td>2 文字抹消試験</td><td>3 / 40</td></tr>
+      <tr><td>3 星印抹消試験</td><td>12 / 54</td></tr>
+      <tr><td>4 模写試験</td><td>1 / 4</td></tr>
+      <tr><td>5 線分二等分試験</td><td>2 / 9</td></tr>
+      <tr><td>6 描画試験</td><td>0 / 3</td></tr>
+      <tr><td>合計得点</td><td>32 / 146</td></tr>
+    </table>`,
+    options: [
+      "皿の右側の食物を残す。",
+      "左側からが起き上がりやすい。",
+      "車椅子駆動の際に左側によくぶつかる。",
+      "介助者が左側から誘導すると反応が良い。",
+      "作業療法室で人が多いと左側へ注意がそれる。"
+    ],
+    answer: [3],
+    exp: "右頭頂葉の脳梗塞では、左側の空間・身体に注意を向けにくい左半側空間無視が生じやすい。車椅子駆動時に左側の障害物へ衝突する、皿の左側を食べ残す、左側からの声かけに気付きにくいなどの行動がみられる。単なる同名半盲や運動麻痺だけでなく注意・空間認知の障害を評価することが重要である。"
+  },
+  {
+    id: "q13",
+    source: "2026年 OT 午後 第19問",
+    text: "80歳の女性。2年前から物忘れが目立つようになった。徐々に睡眠中に大きな声を出したり、手足をばたつかせたりすることが多くなった。最近になって動作が緩慢になっている。1か月前から「知らない人が家の中にいる」と言うようになり、家族に連れられて精神科を受診した。この女性と家族への指導で適切なのはどれか。",
+    options: [
+      "運動を控えるように説明する。",
+      "やったことがない趣味に取り組む。",
+      "立ち上がり時のふらつきに注意する。",
+      "日付や時刻を気にしないようにする。",
+      "知らない人が誰なのか何度も話し合う。"
+    ],
+    answer: [3],
+    exp: "認知機能障害にレム睡眠行動異常症を疑う睡眠中の発声・体動、動作緩慢、具体的な幻視を伴うことからLewy小体型認知症を疑う。自律神経障害として起立性低血圧がみられ、立ち上がり時の血圧低下・転倒に注意する。幻視を強く否定したり繰り返し追及したりせず、不安を軽減する関わりが望ましい。"
+  },
+  {
+    id: "q14",
+    source: "2026年 OT 午後 第27問",
+    text: "Guillain-Barré症候群で正しいのはどれか。",
+    options: [
+      "球麻痺は無い。",
+      "先行原虫感染が誘因となる。",
+      "髄液中のタンパク質が低下する。",
+      "運動神経と感覚神経の障害である。",
+      "末梢神経伝導検査で伝導速度が正常である。"
+    ],
+    answer: [4],
+    exp: "Guillain-Barré症候群は末梢神経の急性免疫介在性障害であり、運動神経と感覚神経が障害され得る。髄液蛋白細胞解離を認め、脱髄型では神経伝導速度が低下する。先行するウイルス・細菌感染が誘因になることが多く、球麻痺や呼吸筋障害も起こり得る。運動神経優位の病型も存在する。"
+  },
+  {
+    id: "q15",
+    source: "2026年 OT 午後 第31問",
+    text: "欠乏すると中枢神経障害を引き起こすのはどれか。",
+    options: [
+      "ビタミンA",
+      "ビタミンB1",
+      "ビタミンC",
+      "ビタミンD",
+      "ビタミンK"
+    ],
+    answer: [2],
+    exp: "ビタミンB1欠乏は糖代謝などを障害し、Wernicke脳症（意識・認知の変化、眼球運動障害、運動失調）や末梢神経障害を引き起こす。ビタミンA欠乏は夜盲、C欠乏は壊血病、D欠乏は骨軟化、K欠乏は出血傾向が代表的である。低栄養や大量飲酒などはB1欠乏の危険因子である。"
+  },
+  {
+    id: "q16",
+    source: "2026年 OT 午後 第32問",
+    text: "高次脳機能障害で正しいのはどれか。",
+    options: [
+      "遂行機能障害は計画立案が保たれる。",
+      "半側空間無視は視野欠損が原因である。",
+      "視覚失認では濃い色の物品は呼称できる。",
+      "観念失行は道具の一連の操作は可能である。",
+      "観念運動失行は検者が行う「敬礼」の模倣ができない。"
+    ],
+    answer: [5],
+    exp: "観念運動失行は運動麻痺や理解障害のみでは説明できない、命令や模倣による習得動作の障害で、敬礼や道具使用のパントマイムで評価する。観念失行は道具使用や動作系列の障害である。半側空間無視は注意・空間認知障害で視野欠損とは異なり、遂行機能障害では計画立案などが障害される。視覚失認は色の濃淡だけで解決するものではない。"
+  },
+  {
+    id: "q17",
+    source: "2026年 PT 午後 第20問",
+    text: "61歳の女性。脳梗塞による失語症。言語理解は良好である。発語は流暢であるが錯語や保続は認められた。呼称では「時計」を「ト、トチ、、、」と誤りに気づき自己修正を繰り返すが、失敗に終わる。失語症のタイプで正しいのはどれか。",
+    options: [
+      "Broca失語",
+      "Wernicke失語",
+      "健忘性失語",
+      "全失語",
+      "伝導失語"
+    ],
+    answer: [5],
+    exp: "伝導失語では流暢性・聴理解が比較的保たれ、音韻性錯語と復唱障害が目立つ。自分の誤りに気づいて何度も修正を試みるが正答に至らないことも特徴である。Broca失語は非流暢、Wernicke失語は理解障害が目立つ。健忘性失語は主として呼称障害、全失語は広範な言語機能障害を示す。"
+  },
+  {
+    id: "q18",
+    source: "2026年 PT 午後 第24問",
+    text: "深部感覚検査で使用する器具はどれか。",
+    options: [
+      "音叉",
+      "試験管",
+      "ノギス",
+      "つまようじ",
+      "モノフィラメント"
+    ],
+    answer: [1],
+    exp: "振動覚は深部感覚の一つであり、一般に128Hzの音叉を骨突出部に当てて評価する。位置覚・運動覚も深部感覚に含まれる。試験管は温度覚、つまようじは痛覚、モノフィラメントは触圧覚、ノギスは二点識別覚などの評価に用いられる。"
+  },
+  {
+    id: "q19",
+    source: "2026年 PT 午後 第25問",
+    text: "Guillain-Barré症候群で適切なのはどれか。",
+    options: [
+      "深部腱反射は亢進する。",
+      "小児期に多い疾患である。",
+      "神経伝導速度は保たれる。",
+      "感覚障害は四肢中枢部に強くみられる。",
+      "呼吸器の感染症を契機に発症することが多い。"
+    ],
+    answer: [5],
+    exp: "Guillain-Barré症候群は上気道感染や消化器感染などに続いて急性の免疫介在性末梢神経障害として発症することが多い。対称性の筋力低下、感覚異常、腱反射減弱・消失が特徴である。脱髄型では神経伝導速度が低下し、年齢を問わず発症し得る。呼吸筋障害や自律神経障害にも注意する。"
+  },
+  {
+    id: "q20",
+    source: "2026年 PT 午後 第38問",
+    text: "脳腫瘍の発生部位と症状の組合せで正しいのはどれか。",
+    options: [
+      "視床 - 視力障害",
+      "小脳 - 協調運動障害",
+      "視交叉 - 失語",
+      "前頭葉 - 聴力障害",
+      "脳幹部 - 人格障害"
+    ],
+    answer: [2],
+    exp: "小脳は随意運動の協調、姿勢・平衡の調節を担うため、小脳腫瘍では測定障害、失調性歩行などが出現する。視床は感覚障害・視床痛、視交叉は両耳側半盲、前頭葉は遂行機能・人格の変化、脳幹は脳神経障害や長経路症状が代表的である。腫瘍の位置による神経症状を対応させる。"
+  },
+  {
+    id: "q21",
+    source: "2026年 PT 午後 第41問",
+    text: "顔面神経の評価で正しいのはどれか。",
+    options: [
+      "眼瞼下垂の有無を見る。",
+      "挺舌させ、舌の偏位を見る。",
+      "咬筋の収縮を左右で比較する。",
+      "発声させ、口蓋垂の偏位を見る。",
+      "口唇を閉じさせ、力に抵抗できるかを見る。"
+    ],
+    answer: [5],
+    exp: "顔面神経（VII）は表情筋を支配するため、口唇閉鎖、口角挙上、閉眼、額のしわ寄せなどで運動を評価する。口輪筋の筋力低下は口腔からの食物・唾液流出にもつながる。眼瞼下垂は主に動眼神経など、舌偏位は舌下神経、咬筋は三叉神経、軟口蓋の運動は主に迷走神経の評価である。"
+  },
+  {
+    id: "q22",
+    source: "2026年 PT 午後 第42問",
+    text: "糖尿病性神経障害に特徴的な所見はどれか。",
+    options: [
+      "急激な発症",
+      "自律神経過反射",
+      "深部腱反射の亢進",
+      "下肢の靴下型感覚障害",
+      "近位筋優位の筋力低下"
+    ],
+    answer: [4],
+    exp: "糖尿病性多発ニューロパチーでは長い末梢神経から障害が進み、左右対称の下肢遠位優位感覚障害（靴下型）を認める。振動覚や痛覚の低下、アキレス腱反射低下、自律神経障害も生じ得る。足部感覚低下は外傷や足潰瘍を見逃す原因になる。近位筋優位の筋力低下は典型的な遠位対称性病型とは異なる。"
+  },
+  {
+    id: "q23",
+    source: "2026年 共通 午前 第95問",
+    text: "認知症で最も頻度が高いのはどれか。",
+    options: [
+      "Alzheimer型認知症",
+      "Levy小体型認知症",
+      "血管性認知症",
+      "正常圧水頭症",
+      "前頭側頭型認知症"
+    ],
+    answer: [1],
+    exp: "認知症の原因としてAlzheimer型認知症が最も多く、新しい出来事の記憶障害から緩徐に進行することが多い。Lewy小体型認知症では幻視・認知機能変動、血管性認知症では脳血管障害と関連する症状、正常圧水頭症では歩行・認知・排尿障害、前頭側頭型認知症では行動変化などが特徴である。選択肢2のLevyは原文表記で、通常はLewyと表記する。"
+  },
+  {
+    id: "q24",
+    source: "2026年 共通 午前 第97問",
+    text: "Wilson病で代謝に異常がみられるのはどれか。",
+    options: [
+      "亜鉛",
+      "コバルト",
+      "鉄",
+      "銅",
+      "マンガン"
+    ],
+    answer: [4],
+    exp: "Wilson病はATP7B遺伝子異常による銅排泄障害で、肝臓や脳などに銅が蓄積する。若年から肝障害、振戦、ジストニア、パーキンソニズム、精神症状を呈し得る。Kayser-Fleischer輪、血清セルロプラスミン低値や尿中銅排泄増加などが診断の参考になる。"
+  },
+  {
+    id: "q25",
+    source: "2026年 共通 午前 第99問",
+    text: "健常成人の脳波で、安静閉眼時の基礎律動はどれか。",
+    options: [
+      "α波",
+      "β波",
+      "γ波",
+      "δ波",
+      "θ波"
+    ],
+    answer: [1],
+    exp: "健常成人の覚醒・安静閉眼時には後頭部優位のα波（おおむね8〜13Hz）が基礎律動として出現し、開眼で抑制される。β波やγ波はこれより高周波、θ波・δ波は低周波である。睡眠や意識障害などに伴って脳波の背景活動は変化する。"
+  },
+  {
+    id: "q26",
+    source: "2026年 PT 午後 第11問",
+    text: "78歳の男性。18時に突然右上下肢の脱力、呂律困難を自覚し救急搬送された。元々ADLは自立しており、高血圧症に対して通院中であった。19時に病院に到着し、頭部単純CTで明らかな異常所見は見つからなかった。次に行う頭部画像検査で最も適切なのはどれか。",
+    options: [
+      "MRI",
+      "PET",
+      "SPECT",
+      "造影CT",
+      "X線検査"
+    ],
+    answer: [1],
+    exp: "突然の右上下肢脱力と構音障害は急性脳卒中を示唆する。発症1時間程度では単純CTで脳梗塞の変化が明瞭でない場合があるため、MRI拡散強調像で急性虚血病変を検出することが有用である。血管評価や再灌流治療の適応判断も時間を要さないよう並行して行う。PET・SPECTはこの状況での第一選択ではない。"
+  },
+  {
+    id: "q27",
+    source: "2026年 PT 午後 第15問",
+    note: "※図あり：問題用紙5枚目（1644.jpg）の立位イラストを参照してください。",
+    text: "54歳の男性。6年前に左被殻出血の既往がある。立位時の様子を示す（右足部が内反・底屈している様子）。下肢痙縮に対するボツリヌス療法の投与筋で適切なのはどれか。",
+    options: [
+      "後脛骨筋",
+      "前脛骨筋",
+      "短腓骨筋",
+      "長腓骨筋",
+      "長母指伸筋"
+    ],
+    answer: [1],
+    exp: "脳卒中後の痙縮で足部が内反・底屈すると痙性内反尖足となる。後脛骨筋は足部内反と底屈に働くため、内反を生じる過活動筋として治療対象になる。前脛骨筋は背屈・内反、長・短腓骨筋は外反に関わる。ボツリヌス療法では姿勢と動作を評価し、過活動の原因筋を選択する。"
+  },
+  {
+    id: "q28",
+    source: "2026年 PT 午後 第16問",
+    text: "65歳の女性。50歳代後半から振戦や歩行障害が生じ、Parkinson病と診断された。L-dopa服用により症状が改善し日常生活を送れていたが、最近薬の効用時間が短縮し、症状悪化が生じている。この患者に起きている症状はどれか。",
+    options: [
+      "Cushing現象",
+      "On-off現象",
+      "Pusher現象",
+      "Raynaud現象",
+      "Wearing-off現象"
+    ],
+    answer: [5],
+    exp: "Wearing-offはレボドパの1回投与による薬効持続時間が短くなり、次の服薬前に症状が再出現・悪化する規則的変動を指す。On-off現象は服薬時刻との関係が不明瞭な急な運動状態の変化も含む。Pusher現象は脳卒中後の姿勢制御障害、Raynaud現象は末梢血管攣縮による色調変化である。"
+  },
+  {
+    id: "q29",
+    source: "2026年 OT 午前 第43問",
+    text: "BPSD〈Behavioral and Psychological Symptoms of Dementia〉はどれか。",
+    options: [
+      "失行",
+      "失認",
+      "抑うつ",
+      "記憶障害",
+      "見当識障害"
+    ],
+    answer: [3],
+    exp: "BPSDは認知症に伴う行動・心理症状を示す用語で、抑うつ、不安、幻覚、妄想、焦燥、易怒性などが含まれる。一方、記憶障害、見当識障害、失行、失認は認知機能そのものの障害である。BPSDの背景には認知障害だけでなく身体的苦痛、環境、薬剤なども関わる。"
+  },
+  {
+    id: "q30",
+    source: "2026年 共通 午前 第53問",
+    text: "中心後回に位置するのはどれか。",
+    options: [
+      "一次運動野",
+      "一次嗅覚野",
+      "一次視覚野",
+      "一次聴覚野",
+      "一次体性感覚野"
+    ],
+    answer: [5],
+    exp: "中心後回には一次体性感覚野があり、対側の触覚・位置覚などの情報を処理する。中心溝の前方の中心前回には一次運動野が位置する。一次視覚野は後頭葉鳥距溝周囲、一次聴覚野は側頭葉上面、嗅覚野は側頭葉内側の梨状皮質などにある。"
+  },
+  {
+    id: "q31",
+    source: "2026年 共通 午前 第59問",
+    text: "身体構造と神経の組合せで正しいのはどれか。",
+    options: [
+      "Frohseアーケード - 坐骨神経",
+      "Guyon管 - 正中神経",
+      "Scarpa三角 - 大腿神経",
+      "手根管 - 尺骨神経",
+      "タバコ窩 - 後骨間神経"
+    ],
+    answer: [3],
+    exp: "Scarpa三角（大腿三角）には大腿神経、大腿動脈、大腿静脈などが走行する。Frohseアーケードは回外筋部で後骨間神経を圧迫し得る部位、Guyon管は尺骨神経、手根管は正中神経の通過部位である。タバコ窩には橈骨動脈が走り、橈骨神経浅枝が近傍の感覚に関わる。"
+  },
+  {
+    id: "q32",
+    source: "2026年 共通 午前 第84問",
+    text: "Parkinson病の治療薬はどれか。",
+    options: [
+      "NSAIDs",
+      "L-dopa",
+      "コリン作動薬",
+      "カルシウム拮抗薬",
+      "セフェム系抗菌薬"
+    ],
+    answer: [2],
+    exp: "L-dopa（レボドパ）は脳内でドパミンに変換されて線条体のドパミン不足を補い、Parkinson病の動作緩慢・筋強剛などを改善する。コリン作動薬ではなく抗コリン薬が一部の症状に用いられる場合もあるが、副作用のため適応に注意する。NSAIDsは消炎鎮痛薬、セフェム系は抗菌薬である。"
+  },
+  {
+    id: "q33",
+    source: "2026年 共通 午前 第86問",
+    text: "頭部MRIと比較したとき、頭部CTで正しいのはどれか。",
+    options: [
+      "被ばくしない。",
+      "短時間で撮影できる。",
+      "脳幹部の病巣がわかりやすい。",
+      "脳出血の診断には有効でない。",
+      "急性期の脳梗塞の診断に有用である。"
+    ],
+    answer: [2],
+    exp: "CTはX線を利用するため放射線被ばくがあるが、短時間で撮影でき急性頭蓋内出血の検索に適する。MRIは磁場を用い放射線被ばくを伴わず、脳幹部の描出や拡散強調像による超急性期脳梗塞の検出に優れる。CTも脳梗塞の初期診療に不可欠だが、発症直後は虚血病変が不明瞭なことがある。"
+  },
+  {
+    id: "q34",
+    source: "2026年 共通 午前 第91問",
+    text: "感覚障害を合併するのはどれか。2つ選べ。",
+    options: [
+      "重症筋無力症",
+      "多発性硬化症",
+      "筋萎縮性側索硬化症",
+      "肢帯型筋ジストロフィー",
+      "慢性炎症性脱髄性多発ニューロパチー"
+    ],
+    answer: [2, 5],
+    exp: "多発性硬化症は中枢神経の脱髄により感覚伝導路を障害し、しびれや感覚鈍麻を生じ得る。CIDPは末梢神経の脱髄による運動・感覚障害が特徴である。重症筋無力症は神経筋接合部、ALSは運動ニューロン、肢帯型筋ジストロフィーは筋自体が主な障害部位であり、明らかな感覚障害は通常典型的でない。"
+  },
+  {
+    id: "q35",
+    source: "2026年 PT 午前 第16問",
+    text: "34歳の女性。28歳で再発寛解型の多発性硬化症と診断を受け、再発のため入院した。理学療法実施後、起き上がり時に背中から下方に電撃痛を訴えた。この徴候で正しいのはどれか。",
+    options: [
+      "Barré徴候",
+      "Gowers徴候",
+      "Horner徴候",
+      "Lhermitte徴候",
+      "Uhthoff徴候"
+    ],
+    answer: [4],
+    exp: "Lhermitte徴候は頸部の屈曲などで脊柱から四肢に電撃様の異常感覚が放散する現象であり、頸髄後索を含む病変に関連する。多発性硬化症のほか頸髄圧迫などでもみられる。Uhthoff現象は体温上昇による一過性の神経症状悪化、Horner徴候は交感神経障害による縮瞳・眼瞼下垂などである。"
+  },
+  {
+    id: "q36",
+    source: "2026年 PT 午前 第38問",
+    text: "腕神経叢損傷の病態で適切なのはどれか。",
+    options: [
+      "深部腱反射は亢進することが多い。",
+      "すべての症例で自然回復が期待できる。",
+      "下位腕神経叢損傷では、肘屈曲が障害される。",
+      "上位腕神経叢損傷では、手指の巧緻運動が障害される。",
+      "完全型腕神経叢損傷では、近位から遠位までの運動障害がみられる。"
+    ],
+    answer: [5],
+    exp: "腕神経叢の完全型損傷ではC5〜T1を含む広範囲の神経が障害され、上肢近位筋から遠位筋まで筋力低下や感覚障害を認める。上位型は肩外転・肘屈曲、下位型は手内在筋や手指機能の障害が目立つ。末梢神経障害のため腱反射は低下しやすく、損傷の程度や神経根引き抜きの有無により自然回復の可能性は異なる。"
+  },
+  {
+    id: "q37",
+    source: "2026年 PT 午前 第40問",
+    text: "Hoehn&Yahrの重症度分類ステージⅡと判断する症状はどれか。",
+    options: [
+      "四肢の拘縮",
+      "頻回の転倒",
+      "起立性低血圧",
+      "両上肢の固縮",
+      "Romberg徴候"
+    ],
+    answer: [4],
+    exp: "Hoehn & Yahr Ⅱは身体の両側にパーキンソニズムがあるが姿勢反射障害は認めない段階であり、両上肢の筋強剛が該当する。Ⅰは一側性、Ⅲでは姿勢反射障害が出現する。起立性低血圧は自律神経症状、Romberg徴候は感覚性失調などの評価であり、この重症度分類の直接の判定項目ではない。"
+  },
+  {
+    id: "q38",
+    source: "2026年 PT 午前 第47問",
+    text: "中枢神経系の感染症と病原体の組合せで誤っているのはどれか。",
+    options: [
+      "Creutzfeldt-Jakob病 - プリオン",
+      "エイズ脳症 - ウイルス",
+      "進行麻痺 - スピロヘータ",
+      "日本脳炎 - ウイルス",
+      "急性灰白髄炎〈ポリオ〉 - 細菌"
+    ],
+    answer: [5],
+    exp: "急性灰白髄炎（ポリオ）の原因はポリオウイルスであり、脊髄前角細胞などの障害によって弛緩性麻痺を生じる。Creutzfeldt-Jakob病はプリオン、エイズ脳症はHIV、日本脳炎は日本脳炎ウイルスによる。進行麻痺は神経梅毒の一型であり、原因はスピロヘータである梅毒トレポネーマである。"
+  },
+  {
+    id: "q39",
+    source: "2026年 OT 午前 第2問",
+    note: "※CT画像あり：問題用紙7枚目（1646.jpg）の頭部CT画像を参照してください。",
+    text: "72歳の女性。右利き。突然発症した頭痛で救急搬送された。搬入時頭部CT画像を別に示す。この患者の症状で最も見られるのはどれか。",
+    options: [
+      "失算",
+      "運動失語",
+      "着衣失行",
+      "身体部位失認",
+      "左半側視空間失認"
+    ],
+    answer: [1],
+    exp: "失算は計算能力の障害であり、優位半球（右利きでは通常左半球）の頭頂葉、特に角回周辺の障害で生じ得る。Gerstmann症候群では失算、失書、手指失認、左右失認が組み合わさる。運動失語は優位半球前頭葉、着衣失行や左半側空間無視は非優位（通常右）頭頂葉などを考え、CTで病変の左右と部位を確認する。"
+  },
+  {
+    id: "q40",
+    source: "2026年 OT 午前 第37問",
+    text: "多発性硬化症で正しいのはどれか。",
+    options: [
+      "女性に多い。",
+      "高体温で症状が改善する。",
+      "低緯度地域で有病率が高い。",
+      "Phalenテストが陽性となる。",
+      "免疫不全状態で発症しやすい。"
+    ],
+    answer: [1],
+    exp: "多発性硬化症は中枢神経系の炎症性脱髄疾患であり、若年成人や女性に多い。体温上昇で一過性に症状が増悪するUhthoff現象がある。伝統的には高緯度地域で有病率が高い傾向が知られる。Phalenテストは手根管症候群に用いる神経誘発テストであり、本疾患の特徴的な検査所見ではない。"
+  },
+  {
+    id: "q41",
+    source: "2026年 PT 午前 第12問",
+    note: "※イラストあり：問題用紙8枚目（1646.jpgの次、1646/1647付近）の病的反射検査のイラストを参照してください。",
+    text: "病的反射の検査で正しいのはどれか。",
+    options: [
+      "Chaddock反射",
+      "Hoffmann反射",
+      "Oppenheim反射",
+      "Trömner反射",
+      "Wartenberg反射"
+    ],
+    answer: [1],
+    exp: "Chaddock反射は外果の下方から足背外側付近を擦過し、母趾背屈などをみる病的反射である。Babinski反射は足底外側、Oppenheim反射は脛骨内側縁、Gordon反射は下腿三頭筋の圧迫によって誘発する。成人で陽性の場合は上位運動ニューロン・錐体路障害を考える。"
+  }
+];
+
+let mode = 'all';
+let order = QUESTIONS.map((_, i) => i);
+let currentIdx = 0;
+let answeredMap = {}; // id -> { selected: [], isCorrect: bool }
+let multiSelected = [];
+
+function getActiveOrder() {
+  if (mode === 'wrong') {
+    const wrongIndices = [];
+    order.forEach(idx => {
+      const q = QUESTIONS[idx];
+      if (answeredMap[q.id] && !answeredMap[q.id].isCorrect) {
+        wrongIndices.push(idx);
+      }
+    });
+    return wrongIndices;
+  }
+  return order;
+}
+
+function updateStats() {
+  const active = getActiveOrder();
+  const total = QUESTIONS.length;
+  let answered = 0, correct = 0, wrong = 0;
+  QUESTIONS.forEach(q => {
+    if (answeredMap[q.id]) {
+      answered++;
+      if (answeredMap[q.id].isCorrect) correct++;
+      else wrong++;
+    }
+  });
+  document.getElementById('progressText').textContent =
+    active.length > 0 ? `問題 ${currentIdx + 1} / ${active.length}` : `問題 0 / 0`;
+  document.getElementById('scoreText').textContent = `正解: ${correct} / 回答済: ${answered}（全${total}問）`;
+  document.getElementById('wrongCountText').textContent = `間違い: ${wrong}`;
+}
+
+function renderQuestion() {
+  const active = getActiveOrder();
+  updateStats();
+  const qSource = document.getElementById('qSource');
+  const qBadges = document.getElementById('qBadges');
+  const qNote = document.getElementById('qNote');
+  const qText = document.getElementById('qText');
+  const qExtra = document.getElementById('qExtra');
+  const optBox = document.getElementById('optionsContainer');
+  const submitRow = document.getElementById('submitRow');
+  const resultBox = document.getElementById('resultBox');
+
+  if (active.length === 0) {
+    qSource.textContent = '';
+    qBadges.innerHTML = '';
+    qNote.style.display = 'none';
+    qText.textContent = mode === 'wrong' ? '間違えた問題はありません！' : '問題がありません。';
+    qExtra.innerHTML = '';
+    optBox.innerHTML = '';
+    submitRow.style.display = 'none';
+    resultBox.className = 'result-box';
+    return;
+  }
+
+  if (currentIdx >= active.length) currentIdx = 0;
+  if (currentIdx < 0) currentIdx = active.length - 1;
+
+  const q = QUESTIONS[active[currentIdx]];
+  const isMulti = q.answer.length > 1;
+  const saved = answeredMap[q.id];
+  multiSelected = saved ? [...saved.selected] : [];
+
+  qSource.textContent = q.source;
+  qBadges.innerHTML = isMulti
+    ? '<span class="badge multi">2つ選択</span>'
+    : '<span class="badge">1つ選択</span>';
+
+  if (q.note) {
+    qNote.style.display = 'block';
+    qNote.textContent = q.note;
+  } else {
+    qNote.style.display = 'none';
+  }
+
+  qText.textContent = q.text;
+  qExtra.innerHTML = q.extraHtml || '';
+
+  optBox.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const num = i + 1;
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="opt-num">${num}.</span><span>${opt}</span>`;
+    if (saved) {
+      btn.disabled = true;
+      if (q.answer.includes(num)) btn.classList.add('correct');
+      else if (saved.selected.includes(num)) btn.classList.add('wrong');
+    } else {
+      btn.onclick = () => onOptionClick(q, num, btn);
+    }
+    optBox.appendChild(btn);
+  });
+
+  if (!saved && isMulti) {
+    submitRow.style.display = 'flex';
+  } else {
+    submitRow.style.display = 'none';
+  }
+
+  if (saved) {
+    showResult(q, saved.isCorrect);
+  } else {
+    resultBox.className = 'result-box';
+  }
+}
+
+function onOptionClick(q, num, btn) {
+  if (q.answer.length === 1) {
+    const isCorrect = q.answer[0] === num;
+    answeredMap[q.id] = { selected: [num], isCorrect };
+    renderQuestion();
+  } else {
+    const idx = multiSelected.indexOf(num);
+    if (idx >= 0) {
+      multiSelected.splice(idx, 1);
+      btn.classList.remove('selected');
+    } else {
+      if (multiSelected.length >= q.answer.length) return;
+      multiSelected.push(num);
+      btn.classList.add('selected');
+    }
+  }
+}
+
+function checkMulti() {
+  const active = getActiveOrder();
+  const q = QUESTIONS[active[currentIdx]];
+  if (multiSelected.length !== q.answer.length) {
+    alert(`${q.answer.length}つ選択してください。`);
+    return;
+  }
+  const s1 = [...multiSelected].sort().join(',');
+  const s2 = [...q.answer].sort().join(',');
+  answeredMap[q.id] = { selected: [...multiSelected], isCorrect: s1 === s2 };
+  renderQuestion();
+}
+
+function showResult(q, isCorrect) {
+  const box = document.getElementById('resultBox');
+  const title = document.getElementById('resultTitle');
+  const ans = document.getElementById('resultAnswer');
+  const exp = document.getElementById('resultExp');
+
+  box.className = 'result-box show ' + (isCorrect ? 'correct' : 'wrong');
+  title.textContent = isCorrect ? '⭕ 正解！' : '❌ 不正解';
+  const ansLabels = q.answer.map(n => `${n}. ${q.options[n - 1]}`).join(' / ');
+  ans.textContent = `正答：${ansLabels}`;
+  exp.textContent = q.exp;
+}
+
+function nextQ() {
+  const active = getActiveOrder();
+  if (active.length === 0) return;
+  currentIdx = (currentIdx + 1) % active.length;
+  renderQuestion();
+}
+
+function prevQ() {
+  const active = getActiveOrder();
+  if (active.length === 0) return;
+  currentIdx = (currentIdx - 1 + active.length) % active.length;
+  renderQuestion();
+}
+
+function setMode(m) {
+  mode = m;
+  currentIdx = 0;
+  document.getElementById('btnAll').classList.toggle('active-mode', m === 'all');
+  document.getElementById('btnWrong').classList.toggle('active-mode', m === 'wrong');
+  renderQuestion();
+}
+
+function shuffleQuestions() {
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  currentIdx = 0;
+  renderQuestion();
+}
+
+function resetProgress() {
+  if (!confirm('回答履歴をリセットしますか？')) return;
+  answeredMap = {};
+  currentIdx = 0;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
